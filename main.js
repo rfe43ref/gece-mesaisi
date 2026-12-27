@@ -1,6 +1,7 @@
 // Gece mesaisi: açılış, sahne geçişleri, ana döngü
 import {EK,bosYer} from './ekran.js';
 import {getir} from './getir.js';
+import {parcali} from './indir.js';
 import * as THREE from 'three';
 import {Paket} from './esya.js';
 import {GAN,YER} from './yerler.js';
@@ -30,7 +31,7 @@ let poz=1.3;const parla=()=>{ren.toneMappingExposure=(kip==='sehir'?1.4:poz)*K.a
 // Kare süresine göre çözünürlüğü kendisi ayarlar
 let ort=16,say=0;function kalite(ms){if(ms>250)return;ort+=(ms-ort)*.05;if(++say<100)return;if(ort>25&&qs>.62){qs=Math.max(.62,qs-.09);say=0;boyut()}else if(ort<17.6&&qs<1&&say>500){qs=Math.min(1,qs+.05);say=0;boyut()}}
 // ---- Açılış ----
-async function ac(){vanRenk(K.boya);ui.kur();$('bPark').innerHTML=ik('dur')+'Park et';ui.yuk(.03,'Eşyalar geliyor');const j=await getir('./model/esya.json'+ek);ui.yuk(.08);const b=await getir('./model/esya.bin'+ek,'bin');pk=new Paket(j,b);ui.yuk(.35,'Yüzeyler hazırlanıyor');await D.paylasilan(ek,p=>ui.yuk(.35+p*.3));D.malzemeler();ui.yuk(.66,'Sesler geliyor');await Promise.all([S.yukle(ek),Promise.race([document.fonts?.load('700 40px Afis','AĞİŞ')?.catch(()=>{}),new Promise(r=>setTimeout(r,6000))])]);sahne.environment=yansima(ren);sahne.add(T.gok=gok());sahne.add(T.yag=yagmur());dun=new D.Dunya(sahne,pk);ui.yuk(.74,'Şehir kuruluyor');await 0;sehirMat();sehir=new Sehir({sahne,kam,pk,son:surusSon,get yuk(){return yuk.length>0}});Object.defineProperty(sehir,'yuk',{get:()=>yuk.length>0});sehir.kur();ui.yuk(.86,'Ev ısınıyor');G.kur($('tuval'));tuslar();uygula();
+async function ac(){vanRenk(K.boya);ui.kur();$('bPark').innerHTML=ik('dur')+'Park et';ui.yuk(.03,'Eşyalar geliyor');const j=await getir('./model/esya.json'+ek);ui.yuk(.08);const b=typeof DecompressionStream==='undefined'?await getir('./model/esya.bin'+ek,'bin'):await parcali('./model/esya-bbaabc65',13,3762210,13392928,(o,n)=>ui.yuk(.08+o*.27,`Eşyalar geliyor, ${(n/1048576).toFixed(1).replace('.',',')} / 3,6 MB`));pk=new Paket(j,b);ui.yuk(.35,'Yüzeyler hazırlanıyor');await D.paylasilan(ek,p=>ui.yuk(.35+p*.3));D.malzemeler();ui.yuk(.66,'Sesler geliyor');await Promise.all([S.yukle(ek),Promise.race([document.fonts?.load('700 40px Afis','AĞİŞ')?.catch(()=>{}),new Promise(r=>setTimeout(r,6000))])]);sahne.environment=yansima(ren);sahne.add(T.gok=gok());sahne.add(T.yag=yagmur());dun=new D.Dunya(sahne,pk);ui.yuk(.74,'Şehir kuruluyor');await 0;sehirMat();sehir=new Sehir({sahne,kam,pk,son:surusSon,get yuk(){return yuk.length>0}});Object.defineProperty(sehir,'yuk',{get:()=>yuk.length>0});sehir.kur();ui.yuk(.86,'Ev ısınıyor');G.kur($('tuval'));tuslar();uygula();
   const hs=window.claude?.hot?.data?.k;if(hs)yukle(hs);vanRenk(K.boya);await yerGit('ev',true);ui.yuk(1);T.hazir=true;menu();ren.setAnimationLoop(kare);ui.yukBit()}
 // Yürürken ikinci parmakla da çalışsın diye basıldığı an çalışır (iPhone ikinci parmağa tıklama göndermez)
 const basinca=(b,f)=>{b.addEventListener('pointerdown',e=>{e.preventDefault();S.uyan();f()});b.addEventListener('click',e=>{if(e.detail===0)f()})};
